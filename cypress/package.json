@@ -1,0 +1,13 @@
+{
+  "name": "cypress-portfolio-qa",
+  "version": "1.0.0",
+  "description": "Testes E2E com Cypress - Portfolio QA SDET",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.13.0"
+  }
+}
