@@ -1,0 +1,45 @@
+name: CI - Portfolio QA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  api-tests:
+    name: Testes de API (Pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        working-directory: pytest-api
+        run: pip install -r requirements.txt
+
+      - name: Executar testes de API e idempotencia
+        working-directory: pytest-api
+        run: pytest -v
+
+  estrutura:
+    name: Validar estrutura do portfolio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Conferir projetos e arquivos essenciais
+        run: |
+          set -e
+          for f in README.md selenium-java/pom.xml selenium-java/README.md cypress/package.json cypress/cypress/e2e/login.cy.js cypress/cypress/e2e/checkout.cy.js pytest-api/requirements.txt jmeter/plano-carga-api.jmx jmeter/README.md bdd-cucumber/src/test/resources/features/checkout.feature docs/index.html ; do
+            test -f "$f" && echo "OK  $f" || (echo "FALTANDO: $f" && exit 1)
+          done
+
+      - name: Validar XML do plano JMeter
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('jmeter/plano-carga-api.jmx'); print('JMX valido')"
