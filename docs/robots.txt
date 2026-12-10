@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saviojrc.github.io/br.com.qa.sjrc.selenium/sitemap.xml
