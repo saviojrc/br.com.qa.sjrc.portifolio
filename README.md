@@ -10,6 +10,7 @@ Profissional com **13+ anos em tecnologia** e **8+ anos em testes de software, a
 - **Qualidade como governança**: cobertura mínima de **96%** em testes unitários e de componente, com **gate bloqueante no SonarQube** integrado à esteira de CI/CD — abaixo disso, não publicava.
 - **Idempotência em integrações financeiras**: chave **UUID gerada uma vez e reutilizada nas retentativas**, escrita condicional no **DynamoDB com TTL** e **cache Redis** — desenho reproduzido em exemplo executável neste portfólio (`pytest-api/`).
 - **Liderança de QA**: supervisão de time de QA de empresa terceirizada (Adtalem), com acompanhamento de entregas e indicadores de risco, prioridade, defeitos e falhas.
+- **QA para sistemas com IA**: framework de avaliação de assistentes LLM com **golden dataset versionado** — testes por camada (API determinística, retrieval/RAG e geração), bateria de perguntas contra alucinação, premissa falsa, contradição e prompt injection, com métricas por categoria e gates de qualidade (`testes-ia-llm/`).
 
 ## Projetos deste portfólio
 
@@ -18,6 +19,7 @@ Profissional com **13+ anos em tecnologia** e **8+ anos em testes de software, a
 | [`selenium-java/`](selenium-java/) | Selenium WebDriver, Java, JUnit 5, Maven | Automação E2E com Page Objects (login, carrinho e checkout no SauceDemo) |
 | [`cypress/`](cypress/) | Cypress, JavaScript | Testes E2E modernos com seletores `data-test` e comandos customizados |
 | [`pytest-api/`](pytest-api/) | Python, Pytest, Requests | Testes de API REST (GET/POST/PUT/DELETE), validação de schema e **idempotência** |
+| [`testes-ia-llm/`](testes-ia-llm/) | Python, Pytest | **Framework de testes para sistemas com IA/LLM**: golden dataset versionado (26 casos), avaliação por camadas (API, RAG, geração), prompt injection, grounding e tool calling, métricas por categoria |
 | [`jmeter/`](jmeter/) | Apache JMeter | Plano de carga e estratégia de testes de performance (threads, ramp-up, gargalos) |
 | [`bdd-cucumber/`](bdd-cucumber/) | Cucumber, Gherkin (PT-BR), Java | BDD aplicado a fluxos de e-commerce e pagamentos |
 | [`docs/`](docs/) | HTML/CSS | Página de apresentação (GitHub Pages) |
@@ -37,6 +39,9 @@ Cada pasta de projeto tem seu próprio `README.md` com pré-requisitos e comando
 # Testes de API (Python)
 cd pytest-api && pip install -r requirements.txt && pytest -v
 
+# Testes de IA / LLM (Python)
+cd testes-ia-llm && pip install -r requirements.txt && pytest -v
+
 # Automação Selenium (Java/Maven)
 cd selenium-java && mvn test
 
@@ -47,7 +52,7 @@ cd cypress && npm install && npx cypress run
 cd jmeter && jmeter -n -t plano-carga-api.jmx -l resultado.jtl
 ```
 
-O repositório possui **CI no GitHub Actions** (`.github/workflows/ci.yml`) executando a suíte de API a cada push.
+O repositório possui **CI no GitHub Actions** (`.github/workflows/ci.yml`) executando as suítes de API e de IA/LLM a cada push.
 
 ## Contato
 
