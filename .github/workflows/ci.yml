@@ -6,13 +6,18 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   api-tests:
     name: Testes de API (Pytest)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -27,17 +32,59 @@ jobs:
         working-directory: pytest-api
         run: pytest -v
 
+  ia-tests:
+    name: Testes de IA / LLM (Pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        working-directory: testes-ia-llm
+        run: pip install -r requirements.txt
+
+      - name: Executar golden dataset e testes do framework
+        working-directory: testes-ia-llm
+        run: pytest -v
+
+      - name: Gerar relatorio de avaliacao
+        working-directory: testes-ia-llm
+        run: python -m avaliacao.executar
+
   estrutura:
     name: Validar estrutura do portfolio
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
 
       - name: Conferir projetos e arquivos essenciais
         run: |
           set -e
-          for f in README.md selenium-java/pom.xml selenium-java/README.md cypress/package.json cypress/cypress/e2e/login.cy.js cypress/cypress/e2e/checkout.cy.js pytest-api/requirements.txt jmeter/plano-carga-api.jmx jmeter/README.md bdd-cucumber/src/test/resources/features/checkout.feature docs/index.html ; do
+          for f in \
+            README.md \
+            selenium-java/pom.xml \
+            selenium-java/README.md \
+            cypress/package.json \
+            cypress/cypress/e2e/login.cy.js \
+            cypress/cypress/e2e/checkout.cy.js \
+            pytest-api/requirements.txt \
+            testes-ia-llm/README.md \
+            testes-ia-llm/golden_dataset/casos.jsonl \
+            testes-ia-llm/tests/test_golden_dataset.py \
+            jmeter/plano-carga-api.jmx \
+            jmeter/README.md \
+            bdd-cucumber/src/test/resources/features/checkout.feature \
+            docs/index.html ; do
             test -f "$f" && echo "OK  $f" || (echo "FALTANDO: $f" && exit 1)
           done
 
