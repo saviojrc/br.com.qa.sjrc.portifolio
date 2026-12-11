@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [ main ]
 
+# Token com o menor privilégio necessário: os jobs só leem o repositório.
 permissions:
   contents: read
 
@@ -14,10 +15,28 @@ jobs:
     name: Testes de API (Pytest)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ github.ref }}
+      # CHECKOUT MANUAL — correção definitiva (runs nº 4 e nº 26):
+      # Este repositório é um repo git de formato de objeto SHA-256 (os
+      # commits têm IDs de 64 hex, criados via API/web do GitHub). O git dos
+      # runners do Actions inicializa repositórios locais em SHA-1, e o
+      # actions/checkout (v4 e v5) morre no fetch com:
+      #   "mismatched algorithms: client sha1; server sha256" (git exit 128)
+      # Nenhum checkout pronto funciona neste repo. A solução é inicializar
+      # o repositório local JÁ em SHA-256 e buscar o commit do evento:
+      #   - push:        github.sha = commit da ponta da main
+      #   - pull_request: github.sha = merge commit (refs/pull/N/merge)
+      # O fetch pelo SHA foi validado contra o repositório real; se o
+      # servidor recusar o want-by-SHA, o fallback busca a REF do evento
+      # (refs/heads/main no push, refs/pull/N/merge no PR), cujo HEAD é
+      # exatamente github.sha — comportamento equivalente ao checkout.
+      - name: Checkout (manual, repo SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}" || git fetch --depth=1 origin "${{ github.ref }}"
+          git checkout FETCH_HEAD
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -36,10 +55,15 @@ jobs:
     name: Testes de IA / LLM (Pytest)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ github.ref }}
+      # Checkout manual SHA-256 — ver a explicação completa no job api-tests.
+      - name: Checkout (manual, repo SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}" || git fetch --depth=1 origin "${{ github.ref }}"
+          git checkout FETCH_HEAD
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -62,10 +86,15 @@ jobs:
     name: Validar estrutura do portfolio
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          ref: ${{ github.ref }}
+      # Checkout manual SHA-256 — ver a explicação completa no job api-tests.
+      - name: Checkout (manual, repo SHA-256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}" || git fetch --depth=1 origin "${{ github.ref }}"
+          git checkout FETCH_HEAD
 
       - name: Conferir projetos e arquivos essenciais
         run: |
