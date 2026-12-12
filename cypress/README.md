@@ -20,3 +20,10 @@ npm install
 npx cypress run     # modo headless (CI)
 npm run cy:open     # modo interativo
 ```
+
+## Credenciais de demonstração
+
+O `cy.login()` usa as credenciais públicas do SauceDemo, fornecidas via variáveis de ambiente do Cypress (`demo_user` / `demo_password`) — a senha não fica gravada no código. Configure de uma das formas:
+
+- Arquivo local `cypress.env.json` (**não versionar**): `{ "demo_user": "standard_user", "demo_password": "<senha pública exibida na tela de login do SauceDemo>" }`
+- Ou direto na CLI: `npx cypress run --env demo_user=standard_user,demo_password=<senha-demo>`
