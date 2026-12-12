@@ -13,7 +13,7 @@ class LoginTest extends BaseTest {
     @DisplayName("Login com usuario valido acessa a vitrine de produtos")
     void loginComSucesso() {
         boolean loaded = new LoginPage(driver)
-                .loginAs("standard_user", "secret_sauce")
+                .loginAs(demoUser(), demoPassword())
                 .isLoaded();
         assertTrue(loaded);
     }
@@ -22,7 +22,7 @@ class LoginTest extends BaseTest {
     @DisplayName("Login com usuario bloqueado exibe mensagem de erro")
     void loginUsuarioBloqueado() {
         LoginPage page = new LoginPage(driver);
-        page.loginAs("locked_out_user", "secret_sauce");
+        page.loginAs("locked_out_user", demoPassword());
         assertTrue(page.errorText().contains("locked out"));
     }
 }

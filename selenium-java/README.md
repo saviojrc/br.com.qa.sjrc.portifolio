@@ -16,11 +16,17 @@ Automação E2E com **Selenium WebDriver**, **JUnit 5** e o padrão **Page Objec
 
 ## Como executar
 
+As credenciais são as dos usuários públicos de demonstração do SauceDemo, fornecidas via variáveis de ambiente — a senha **não** fica gravada no código (leitura centralizada em `BaseTest.demoUser()` / `BaseTest.demoPassword()`):
+
 ```bash
-mvn test                      # headless (padrao)
-mvn test -Dheadless=false     # com o navegador visivel
-mvn test -Dtest=LoginTest     # uma classe especifica
+export DEMO_PASSWORD=<senha pública exibida na tela de login do SauceDemo>
+export DEMO_USER=standard_user   # opcional — este é o padrão, se omitido
+mvn test                         # headless (padrao)
+mvn test -Dheadless=false        # com o navegador visivel
+mvn test -Dtest=LoginTest        # uma classe especifica
 ```
+
+Sem `DEMO_PASSWORD` definida, os testes falham na hora com uma mensagem explicando como configurar.
 
 ## Estrutura
 

@@ -20,7 +20,8 @@ public class CheckoutSteps {
 
     @Dado("que estou logado na loja com um usuario valido")
     public void loginValido() {
-        // LoginPage.loginAs("standard_user", "secret_sauce")
+        // LoginPage.loginAs(demoUser(), demoPassword()) — credenciais demo lidas
+        // das variaveis de ambiente DEMO_USER/DEMO_PASSWORD (ver BaseTest em selenium-java/)
         itensNoCarrinho = 0;
     }
 

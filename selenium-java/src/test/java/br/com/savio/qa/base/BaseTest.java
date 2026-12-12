@@ -34,4 +34,32 @@ public abstract class BaseTest {
             driver.quit();
         }
     }
+
+    /**
+     * Usuario demo do SauceDemo: lido de DEMO_USER, com o usuario publico
+     * padrao do site de demonstracao como fallback.
+     */
+    protected static String demoUser() {
+        String user = System.getenv("DEMO_USER");
+        return (user == null || user.isBlank()) ? "standard_user" : user;
+    }
+
+    /**
+     * Senha demo do SauceDemo (site PUBLICO de demonstracao — nao e um
+     * segredo real), lida de DEMO_PASSWORD para nao ficar gravada no codigo.
+     * Falha clara se a variavel nao estiver definida.
+     */
+    protected static String demoPassword() {
+        String password = System.getenv("DEMO_PASSWORD");
+        if (password == null || password.isBlank()) {
+            throw new IllegalStateException(
+                    "Variavel de ambiente DEMO_PASSWORD nao definida. Ela guarda a senha dos "
+                    + "usuarios de demonstracao do SauceDemo (site publico de testes; a senha "
+                    + "e exibida na propria tela de login do site). Defina antes de executar: "
+                    + "export DEMO_PASSWORD=<senha-demo> (Linux/macOS) ou "
+                    + "$env:DEMO_PASSWORD=\"<senha-demo>\" (PowerShell). "
+                    + "Opcional: DEMO_USER sobrescreve o usuario demo padrao.");
+        }
+        return password;
+    }
 }

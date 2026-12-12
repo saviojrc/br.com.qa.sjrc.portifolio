@@ -13,7 +13,7 @@ class CheckoutTest extends BaseTest {
     @DisplayName("Fluxo completo: login, adicionar ao carrinho e finalizar a compra")
     void compraCompleta() {
         String confirmation = new LoginPage(driver)
-                .loginAs("standard_user", "secret_sauce")
+                .loginAs(demoUser(), demoPassword())
                 .addToCart("sauce-labs-backpack")
                 .openCart()
                 .checkout()
@@ -27,7 +27,7 @@ class CheckoutTest extends BaseTest {
     @DisplayName("Contador do carrinho reflete os itens adicionados")
     void contadorDoCarrinho() {
         String count = new LoginPage(driver)
-                .loginAs("standard_user", "secret_sauce")
+                .loginAs(demoUser(), demoPassword())
                 .addToCart("sauce-labs-backpack")
                 .addToCart("sauce-labs-bike-light")
                 .cartCount();

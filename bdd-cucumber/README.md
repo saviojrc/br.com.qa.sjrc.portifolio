@@ -20,3 +20,5 @@ Exemplos de **BDD (Behavior-Driven Development)** com features em **Gherkin (por
 ## Como executar
 
 Os steps são uma versão resumida e didática. Para rodar a suíte completa, adicione ao `pom.xml` as dependências `io.cucumber:cucumber-java` e `io.cucumber:cucumber-junit-platform-engine` (versão 7.x) e um runner com `@Suite` / `@IncludeEngines("cucumber")` apontando para `classpath:features`.
+
+As credenciais de login dos cenários são as dos usuários públicos de demonstração do SauceDemo, lidas das variáveis de ambiente `DEMO_USER` / `DEMO_PASSWORD` (mesma convenção do projeto `selenium-java/` — a senha não fica gravada no código nem nos steps).
