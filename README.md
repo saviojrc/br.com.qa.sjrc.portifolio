@@ -11,6 +11,7 @@ Profissional com **13+ anos em tecnologia** e **8+ anos em testes de software, a
 - **Idempotência em integrações financeiras**: chave **UUID gerada uma vez e reutilizada nas retentativas**, escrita condicional no **DynamoDB com TTL** e **cache Redis** — desenho reproduzido em exemplo executável neste portfólio (`pytest-api/`).
 - **Liderança de QA**: supervisão de time de QA de empresa terceirizada (Adtalem), com acompanhamento de entregas e indicadores de risco, prioridade, defeitos e falhas.
 - **QA para sistemas com IA**: framework de avaliação de assistentes LLM com **golden dataset versionado** — testes por camada (API determinística, retrieval/RAG e geração), bateria de perguntas contra alucinação, premissa falsa, contradição e prompt injection, com métricas por categoria e gates de qualidade (`testes-ia-llm/`).
+- **Validação pré-lançamento de SaaS**: bateria completa executável (jornada, contrato, segurança, idempotência sob concorrência e budget de performance) com **veredito go/no-go** — o entregável de quem precisa decidir se lança (`saas-pre-lancamento/`).
 
 ## Projetos deste portfólio
 
@@ -20,6 +21,7 @@ Profissional com **13+ anos em tecnologia** e **8+ anos em testes de software, a
 | [`cypress/`](cypress/) | Cypress, JavaScript | Testes E2E modernos com seletores `data-test` e comandos customizados |
 | [`pytest-api/`](pytest-api/) | Python, Pytest, Requests | Testes de API REST (GET/POST/PUT/DELETE), validação de schema e **idempotência** |
 | [`testes-ia-llm/`](testes-ia-llm/) | Python, Pytest | **Framework de testes para sistemas com IA/LLM**: golden dataset versionado (26 casos), avaliação por camadas (API, RAG, geração), prompt injection, grounding e tool calling, métricas por categoria |
+| [`saas-pre-lancamento/`](saas-pre-lancamento/) | Python, Pytest, JMeter | **Validação completa de SaaS pré-lançamento**: gate executável go/no-go com jornada E2E de API, contrato, segurança (HMAC, rate limit), idempotência sob concorrência e budget de performance + plano de carga em degraus |
 | [`jmeter/`](jmeter/) | Apache JMeter | Plano de carga e estratégia de testes de performance (threads, ramp-up, gargalos) |
 | [`bdd-cucumber/`](bdd-cucumber/) | Cucumber, Gherkin (PT-BR), Java | BDD aplicado a fluxos de e-commerce e pagamentos |
 | [`docs/`](docs/) | HTML/CSS | Página de apresentação (GitHub Pages) |
@@ -41,6 +43,9 @@ cd pytest-api && pip install -r requirements.txt && pytest -v
 
 # Testes de IA / LLM (Python)
 cd testes-ia-llm && pip install -r requirements.txt && pytest -v
+
+# Validação de SaaS pré-lançamento + gate go/no-go (Python)
+cd saas-pre-lancamento && pip install -r requirements.txt && pytest -v && python -m gate.executar_gate
 
 # Automação Selenium (Java/Maven)
 cd selenium-java && mvn test
